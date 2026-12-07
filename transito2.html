@@ -91,6 +91,18 @@
         color: var(--dourado);
         opacity: 0.8;
     }
+
+    .aviso-estado {
+        color: var(--dourado);
+        margin: 16px 20px;
+    }
+
+    .aviso-detalhe {
+        display: block;
+        margin-top: 6px;
+        font-size: 12px;
+        opacity: 0.7;
+    }
 </style>
 </head>
 
@@ -117,25 +129,40 @@
    ============================================================ */
 async function carregarIncidentes() {
     const url = "/api-transito";
+    const lista = document.getElementById("lista");
 
     try {
         const resposta = await fetch(url);
+
+        // Erro HTTP (404, 500, ...) deixa de passar em silêncio
+        if (!resposta.ok) {
+            throw new Error("HTTP " + resposta.status);
+        }
+
         const dados = await resposta.json();
 
-        const lista = document.getElementById("lista");
+        // Erro devolvido em JSON pelo backend (ex.: { error: "..." })
+        if (dados.error || dados.erro) {
+            throw new Error(dados.error || dados.erro);
+        }
+
         lista.innerHTML = "";
 
         const incidentes = dados.incidents || [];
 
         if (incidentes.length === 0) {
-            lista.innerHTML = "<p style='color:var(--dourado);'>Sem ocorrências no momento.</p>";
+            lista.innerHTML =
+                "<p class='aviso-estado'>Sem ocorrências no momento." +
+                "<span class='aviso-detalhe'>(a fonte não devolveu nenhuma ocorrência)</span></p>";
             return;
         }
 
+        // Evita juntar ocorrências diferentes só porque têm o mesmo título
         const unicos = {};
 
         incidentes.forEach(item => {
-            const chave = item.title || item.id;
+            const chave = item.id ||
+                [item.title, item.district, item.road, item.startedAt].join("|");
 
             if (!unicos[chave]) {
                 unicos[chave] = item;
@@ -160,7 +187,20 @@ async function carregarIncidentes() {
         });
 
         if (listaFinal.length === 0) {
-            lista.innerHTML = "<p style='color:var(--dourado);'>Sem ocorrências no momento.</p>";
+            // Mostra porque está vazio: dados recebidos mas demasiado antigos
+            const maisRecente = incidentes
+                .map(i => new Date(i.updatedAt).getTime())
+                .filter(t => !isNaN(t))
+                .sort((a, b) => b - a)[0];
+
+            const detalhe = maisRecente
+                ? "(" + incidentes.length + " recebidas, todas com mais de 48h; a mais recente é de " +
+                  new Date(maisRecente).toLocaleString("pt-PT") + ")"
+                : "(" + incidentes.length + " recebidas, sem data de atualização válida)";
+
+            lista.innerHTML =
+                "<p class='aviso-estado'>Sem ocorrências no momento." +
+                "<span class='aviso-detalhe'>" + detalhe + "</span></p>";
             return;
         }
 
@@ -180,7 +220,7 @@ async function carregarIncidentes() {
             card.innerHTML = `
                 <div class="card-title">
                     <i class="fa-solid ${icone}"></i>
-                    ${item.title || item.type.toUpperCase()}
+                    ${item.title || (item.type || "Ocorrência").toUpperCase()}
                 </div>
 
                 <p><strong>Concelho:</strong> ${item.district || "—"}</p>
@@ -196,53 +236,83 @@ async function carregarIncidentes() {
         });
 
     } catch (erro) {
-        document.getElementById("lista").innerHTML =
-            "<p style='color:var(--dourado);'>Erro ao carregar dados.</p>";
+        console.error("Erro nas ocorrências:", erro);
+        lista.innerHTML =
+            "<p class='aviso-estado'>Erro ao carregar dados." +
+            "<span class='aviso-detalhe'>" + (erro.message || "") + "</span></p>";
     }
 }
 
 /* ============================================================
    ALERTAS PROGRAMADOS (Câmara Municipal da Guarda)
    ============================================================ */
+const MESES = {
+    janeiro: 0, fevereiro: 1, "março": 2, marco: 2, abril: 3, maio: 4, junho: 5,
+    julho: 6, agosto: 7, setembro: 8, outubro: 9, novembro: 10, dezembro: 11
+};
+
+// Data em que o aviso deixa de estar ativo, lida do título
+function fimDoAviso(item) {
+    const pub = new Date(item.updated_at || item.created_at);
+    const titulo = (item.title || "").toLowerCase();
+    const re = /(\d{1,2})\s+(?:de\s+)?(janeiro|fevereiro|março|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)/g;
+
+    let m, fim = null, n = 0;
+
+    while ((m = re.exec(titulo)) !== null) {
+        n++;
+        let d = new Date(pub.getFullYear(), MESES[m[2]], parseInt(m[1], 10), 23, 59, 59);
+
+        // Mês anterior à publicação => ano seguinte (ex.: publicado em nov, "até 6 de janeiro")
+        if (d.getTime() < pub.getTime() - 30 * 86400000) {
+            d = new Date(pub.getFullYear() + 1, MESES[m[2]], parseInt(m[1], 10), 23, 59, 59);
+        }
+        fim = d;
+    }
+
+    // Sem data no título: fica visível 7 dias após a publicação
+    if (!fim) return new Date(pub.getTime() + 7 * 86400000);
+
+    // Só a data de início ("a partir de..."): fica visível mais 15 dias
+    if (titulo.includes("a partir de") && n === 1) {
+        return new Date(fim.getTime() + 15 * 86400000);
+    }
+
+    return fim;
+}
+
 async function carregarAlertasProgramados() {
     const url = "https://small-glade-3bb9.ruijpms.workers.dev/?feed=alertas-municipio";
+    const lista = document.getElementById("alertas-programados");
 
     try {
         const resposta = await fetch(url);
+
+        if (!resposta.ok) {
+            throw new Error("HTTP " + resposta.status);
+        }
+
         const dados = await resposta.json();
 
-        const lista = document.getElementById("alertas-programados");
+        if (dados.erro || dados.error) {
+            throw new Error(dados.erro || dados.error);
+        }
+
         lista.innerHTML = "";
 
-        // FILTRAR SÓ DO MÊS CORRENTE + SÓ DE TRÂNSITO
         const agora = new Date();
+
+        // Só avisos de trânsito que ainda estão ativos
         const avisos = (dados.items || [])
-            .filter(item => {
-                const data = new Date(item.created_at);
-
-                const titulo = (item.title || "").toLowerCase();
-
-                const ehTransito =
-                    titulo.includes("trânsito") ||
-                    titulo.includes("condicionamento") ||
-                    titulo.includes("via") ||
-                    titulo.includes("sinalização") ||
-                    titulo.includes("pavimentação") ||
-                    titulo.includes("circulação") ||
-                    titulo.includes("estrada") ||
-                    titulo.includes("em") ||
-                    titulo.includes("en");
-
-                return (
-                    data.getMonth() === agora.getMonth() &&
-                    data.getFullYear() === agora.getFullYear() &&
-                    ehTransito
-                );
-            })
+            .filter(item =>
+                /tr[aâ]nsito|condicionamento|circula[cç][aã]o|estacionamento/i
+                    .test(item.title || "")
+            )
+            .filter(item => fimDoAviso(item) >= agora)
             .sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
 
         if (avisos.length === 0) {
-            lista.innerHTML = "<p style='color:var(--dourado);'>Sem alertas de trânsito este mês.</p>";
+            lista.innerHTML = "<p class='aviso-estado'>Sem alertas de trânsito ativos.</p>";
             return;
         }
 
@@ -268,8 +338,10 @@ async function carregarAlertasProgramados() {
         });
 
     } catch (erro) {
-        document.getElementById("alertas-programados").innerHTML =
-            "<p style='color:var(--dourado);'>Erro ao carregar alertas programados.</p>";
+        console.error("Erro nos alertas programados:", erro);
+        lista.innerHTML =
+            "<p class='aviso-estado'>Erro ao carregar alertas programados." +
+            "<span class='aviso-detalhe'>" + (erro.message || "") + "</span></p>";
     }
 }
 
@@ -283,5 +355,4 @@ carregarAlertasProgramados();
 
 </body>
 </html>
-
 
