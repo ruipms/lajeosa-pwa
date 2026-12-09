@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-11-24",
+  "atualizado": "2026-12-09",
   "series": [
     {
       "nome": "A",
@@ -13,63 +13,26 @@
         {
           "numero": 1,
           "jogos": [
-            {
-              "casa":"Crc Lageosa Mondego - A.",
-              "fora":"Sc Sabugal",
-              "data":"10 out",
-              "golos":[1,5],
-              "local":"Pav. Municipal Celorico da Beira"
-            },
-            {
-              "casa":"Acd Estrela Almeida",
-              "fora":"Adrc Penaverdense",
-              "data":"10 out",
-              "golos":[2,1],
-              "local":"Pav. Gimnodesportivo Almeida"
-            }
+            {"casa":"Crc Lageosa Mondego - A.","fora":"Sc Sabugal","data":"10 out","golos":[1,5],"local":"Pav. Municipal Celorico da Beira"},
+            {"casa":"Acd Estrela Almeida","fora":"Adrc Penaverdense","data":"10 out","golos":[2,1],"local":"Pav. Gimnodesportivo Almeida"}
           ]
         },
         {
           "numero": 2,
           "jogos": [
-            {
-              "casa":"Sc Sabugal",
-              "fora":"Acd Estrela Almeida",
-              "data":"24 out",
-              "golos":[5,2],
-              "local":"Pav. Municipal do Sabugal"
-            },
-            {
-              "casa":"Adrc Penaverdense",
-              "fora":"Crc Lageosa Mondego - A.",
-              "data":"24 out",
-              "golos":[3,1],
-              "local":"Pav. Escola Secundária Fornos Alg."
-            }
+            {"casa":"Sc Sabugal","fora":"Acd Estrela Almeida","data":"24 out","golos":[5,2],"local":"Pav. Municipal do Sabugal"},
+            {"casa":"Adrc Penaverdense","fora":"Crc Lageosa Mondego - A.","data":"24 out","golos":[3,1],"local":"Pav. Escola Secundária Fornos Alg."}
           ]
         },
         {
           "numero": 3,
           "jogos": [
-            {
-              "casa":"Adrc Penaverdense",
-              "fora":"Sc Sabugal",
-              "data":"31 out",
-              "golos":[3,4],
-              "local":"Pav. Escola Secundária Fornos Alg."
-            },
-            {
-              "casa":"Crc Lageosa Mondego - A.",
-              "fora":"Acd Estrela Almeida",
-              "data":"31 out",
-              "golos":[4,1],
-              "local":"Pav. Municipal Celorico da Beira"
-            }
+            {"casa":"Adrc Penaverdense","fora":"Sc Sabugal","data":"31 out","golos":[3,4],"local":"Pav. Escola Secundária Fornos Alg."},
+            {"casa":"Crc Lageosa Mondego - A.","fora":"Acd Estrela Almeida","data":"31 out","golos":[4,1],"local":"Pav. Municipal Celorico da Beira"}
           ]
         }
       ]
     },
-
     {
       "nome": "B",
       "classificacao": [
@@ -82,58 +45,22 @@
         {
           "numero": 1,
           "jogos": [
-            {
-              "casa":"Gcr Casal Cinza",
-              "fora":"Adrc Aguiar Beira/Viagens Victor Correia",
-              "data":"10 out",
-              "golos":[4,6],
-              "local":"Pavilhão de Casal de Cinza"
-            },
-            {
-              "casa":"Agd Mêda",
-              "fora":"Gd Sameiro",
-              "data":"10 out",
-              "golos":[0,5],
-              "local":"Pav. Gimnodesportivo Municipal Meda"
-            }
+            {"casa":"Gcr Casal Cinza","fora":"Adrc Aguiar Beira/Viagens Victor Correia","data":"10 out","golos":[4,6],"local":"Pavilhão de Casal de Cinza"},
+            {"casa":"Agd Mêda","fora":"Gd Sameiro","data":"10 out","golos":[0,5],"local":"Pav. Gimnodesportivo Municipal Meda"}
           ]
         },
         {
           "numero": 2,
           "jogos": [
-            {
-              "casa":"Adrc Aguiar Beira/Viagens Victor Correia",
-              "fora":"Agd Mêda",
-              "data":"24 out",
-              "golos":[10,0],
-              "local":"Pav. Municipal Penalva do Castelo"
-            },
-            {
-              "casa":"Gd Sameiro",
-              "fora":"Gcr Casal Cinza",
-              "data":"24 out",
-              "golos":[3,2],
-              "local":"Pav. Desportivo de Manteigas"
-            }
+            {"casa":"Adrc Aguiar Beira/Viagens Victor Correia","fora":"Agd Mêda","data":"24 out","golos":[10,0],"local":"Pav. Municipal Penalva do Castelo"},
+            {"casa":"Gd Sameiro","fora":"Gcr Casal Cinza","data":"24 out","golos":[3,2],"local":"Pav. Desportivo de Manteigas"}
           ]
         },
         {
           "numero": 3,
           "jogos": [
-            {
-              "casa":"Gd Sameiro",
-              "fora":"Adrc Aguiar Beira/Viagens Victor Correia",
-              "data":"31 out",
-              "golos":[2,1],
-              "local":"Pav. Municipal São Miguel"
-            },
-            {
-              "casa":"Gcr Casal Cinza",
-              "fora":"Agd Mêda",
-              "data":"31 out",
-              "golos":[8,1],
-              "local":"Pavilhão de Casal de Cinza"
-            }
+            {"casa":"Gd Sameiro","fora":"Adrc Aguiar Beira/Viagens Victor Correia","data":"31 out","golos":[2,1],"local":"Pav. Municipal São Miguel"},
+            {"casa":"Gcr Casal Cinza","fora":"Agd Mêda","data":"31 out","golos":[8,1],"local":"Pavilhão de Casal de Cinza"}
           ]
         }
       ]
@@ -148,6 +75,7 @@
           "fora":"Adrc Aguiar Beira/Viagens Victor Correia",
           "data":"5 dez",
           "hora":"18:00",
+          "golos":[3,5],
           "local":"Pavilhão de Casal de Cinza"
         },
         {
@@ -155,6 +83,8 @@
           "fora":"Adrc Penaverdense",
           "data":"5 dez",
           "hora":"21:00",
+          "golos":[2,2],
+          "penaltis":[1,2],
           "local":"Pavilhão de Casal de Cinza"
         }
       ]
@@ -163,10 +93,11 @@
       "nome": "Final",
       "jogos": [
         {
-          "casa":"Vencedor Jogo 1",
-          "fora":"Vencedor Jogo 2",
+          "casa":"Adrc Aguiar Beira/Viagens Victor Correia",
+          "fora":"Adrc Penaverdense",
           "data":"6 dez",
           "hora":"18:00",
+          "golos":[6,2],
           "local":"Pavilhão de Casal de Cinza"
         }
       ]
