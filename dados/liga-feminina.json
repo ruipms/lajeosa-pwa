@@ -1,16 +1,16 @@
 {
-  "atualizado": "2026-11-30",
+  "atualizado": "2026-12-09",
   "classificacao": [
-  {"equipa":"Gcr Casal Cinza","j":5,"v":5,"e":0,"d":0,"gm":35,"gs":6,"pts":15},
-  {"equipa":"Núcleo Desp. Social","j":6,"v":5,"e":0,"d":1,"gm":15,"gs":10,"pts":15},
-  {"equipa":"Crc Lageosa Mondego - A.","j":5,"v":4,"e":0,"d":1,"gm":20,"gs":11,"pts":12},
-  {"equipa":"Gd Trancoso","j":6,"v":4,"e":0,"d":2,"gm":19,"gs":15,"pts":12},
-  {"equipa":"Ar Santo Cristo","j":5,"v":2,"e":1,"d":2,"gm":17,"gs":17,"pts":7},
-  {"equipa":"Gd Macedense","j":6,"v":2,"e":1,"d":3,"gm":16,"gs":13,"pts":7},
-  {"equipa":"Adrc Penaverdense","j":6,"v":2,"e":0,"d":4,"gm":16,"gs":19,"pts":6},
-  {"equipa":"Sc Vilar Formoso","j":6,"v":1,"e":0,"d":5,"gm":7,"gs":20,"pts":3},
-  {"equipa":"Acd Estrela Almeida","j":7,"v":0,"e":0,"d":7,"gm":5,"gs":39,"pts":0}
-],
+    {"equipa":"Gcr Casal Cinza","j":7,"v":7,"e":0,"d":0,"gm":42,"gs":8,"pts":21},
+    {"equipa":"Gd Trancoso","j":7,"v":5,"e":0,"d":2,"gm":23,"gs":18,"pts":15},
+    {"equipa":"Núcleo Desp. Social","j":7,"v":5,"e":0,"d":2,"gm":18,"gs":14,"pts":15},
+    {"equipa":"Ar Santo Cristo","j":7,"v":4,"e":1,"d":2,"gm":28,"gs":21,"pts":13},
+    {"equipa":"Crc Lageosa Mondego - A.","j":7,"v":4,"e":0,"d":3,"gm":21,"gs":20,"pts":12},
+    {"equipa":"Gd Macedense","j":7,"v":3,"e":1,"d":3,"gm":24,"gs":14,"pts":10},
+    {"equipa":"Adrc Penaverdense","j":7,"v":2,"e":0,"d":5,"gm":17,"gs":21,"pts":6},
+    {"equipa":"Sc Vilar Formoso","j":7,"v":1,"e":0,"d":6,"gm":11,"gs":27,"pts":3},
+    {"equipa":"Acd Estrela Almeida","j":8,"v":0,"e":0,"d":8,"gm":6,"gs":47,"pts":0}
+  ],
   "jornadas": [
     {
       "numero": 1,
@@ -123,13 +123,13 @@
         {"casa":"Ar Santo Cristo","fora":"Acd Estrela Almeida","data":"28 nov","golos":[6,2],"local":"Pav. Municipal Torre Moncorvo"}
       ]
     },
-    {
+      {
       "numero": 8,
       "jogos": [
-        {"casa":"Núcleo Desp. Social","fora":"Gd Trancoso","data":"5 dez","hora":"18:30","local":"Pav. Gimnodesportivo Inatel"},
-        {"casa":"Adrc Penaverdense","fora":"Gcr Casal Cinza","data":"5 dez","hora":"18:30","local":"Pav. Escola Secundária Fornos Alg."},
-        {"casa":"Acd Estrela Almeida","fora":"Gd Macedense","data":"5 dez","hora":"18:30","local":"Pav. Gimnodesportivo Almeida"},
-        {"casa":"Crc Lageosa Mondego - A.","fora":"Ar Santo Cristo","data":"5 dez","hora":"18:30","local":"Pav. Municipal Celorico da Beira"}
+        {"casa":"Núcleo Desp. Social","fora":"Gd Trancoso","data":"27 fev","hora":"18:30","local":"Pav. Gimnodesportivo Inatel"},
+        {"casa":"Adrc Penaverdense","fora":"Gcr Casal Cinza","data":"5 dez","golos":[1,2],"local":"Pav. Escola Secundária Fornos Alg."},
+        {"casa":"Acd Estrela Almeida","fora":"Gd Macedense","data":"5 dez","golos":[1,8],"local":"Pav. Gimnodesportivo Almeida"},
+        {"casa":"Crc Lageosa Mondego - A.","fora":"Ar Santo Cristo","data":"5 dez","golos":[0,4],"local":"Pav. Municipal Celorico da Beira"}
       ]
     },
     {
