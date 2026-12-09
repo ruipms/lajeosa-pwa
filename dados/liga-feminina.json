@@ -26,7 +26,7 @@
       "jogos": [
         {"casa":"Acd Estrela Almeida","fora":"Núcleo Desp. Social","data":"10 out","golos":[0,7],"local":"Pav. Gimnodesportivo Almeida"},
         {"casa":"Gd Macedense","fora":"Adrc Penaverdense","data":"10 out","golos":[4,3],"local":"Pav. Municipal Macedo Cavaleiros"},
-        {"casa":"Ar Santo Cristo","fora":"Sc Vilar Formoso","data":"8 dez","hora":"16:00","local":"Pav. Municipal Torre Moncorvo"},
+        {"casa":"Ar Santo Cristo","fora":"Sc Vilar Formoso","data":"8 dez","golos":[7,4],"local":"Pav. Municipal Torre Moncorvo"},
         {"casa":"Gd Trancoso","fora":"Gcr Casal Cinza","data":"9 jan","hora":"18:30","local":"Pav. Multiusos de Trancoso"}
       ]
     },
