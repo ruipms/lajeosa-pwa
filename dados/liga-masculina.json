@@ -1,92 +1,92 @@
 {
-  "atualizado": "2026-11-30",
+  "atualizado": "2026-12-15",
   "classificacao": [
     {
       "pos": 1,
       "equipa": "Sc Sabugal",
-      "j": 3,
-      "v": 2,
+      "j": 4,
+      "v": 3,
       "e": 1,
       "d": 0,
-      "gm": 20,
-      "gs": 4,
-      "pts": 7
+      "gm": 28,
+      "gs": 5,
+      "pts": 10
     },
     {
       "pos": 2,
       "equipa": "Gd Sameiro",
-      "j": 3,
-      "v": 2,
+      "j": 4,
+      "v": 3,
       "e": 1,
       "d": 0,
-      "gm": 9,
-      "gs": 5,
-      "pts": 7
+      "gm": 13,
+      "gs": 7,
+      "pts": 10
     },
     {
       "pos": 3,
       "equipa": "Acd Estrela Almeida",
-      "j": 3,
+      "j": 4,
       "v": 2,
       "e": 1,
-      "d": 0,
-      "gm": 13,
-      "gs": 6,
+      "d": 1,
+      "gm": 15,
+      "gs": 10,
       "pts": 7
     },
     {
       "pos": 4,
       "equipa": "Adrc Aguiar Beira/Viagens Victor Correia",
-      "j": 3,
+      "j": 4,
       "v": 2,
       "e": 1,
-      "d": 0,
-      "gm": 25,
-      "gs": 10,
+      "d": 1,
+      "gm": 26,
+      "gs": 18,
       "pts": 7
     },
     {
       "pos": 5,
-      "equipa": "Adrc Penaverdense",
-      "j": 3,
-      "v": 1,
+      "equipa": "Gcr Casal Cinza",
+      "j": 4,
+      "v": 2,
       "e": 0,
       "d": 2,
-      "gm": 9,
-      "gs": 12,
-      "pts": 3
+      "gm": 24,
+      "gs": 9,
+      "pts": 6
     },
     {
       "pos": 6,
-      "equipa": "Gcr Casal Cinza",
-      "j": 3,
+      "equipa": "Adrc Penaverdense",
+      "j": 4,
       "v": 1,
-      "e": 0,
+      "e": 1,
       "d": 2,
-      "gm": 8,
-      "gs": 9,
-      "pts": 3
+      "gm": 11,
+      "gs": 14,
+      "pts": 4
     },
     {
       "pos": 7,
       "equipa": "Crc Lageosa Mondego - A.",
-      "j": 3,
+      "j": 4,
       "v": 0,
-      "e": 0,
+      "e": 1,
       "d": 3,
-      "gm": 6,
-      "gs": 15,
-      "pts": 0
+      "gm": 8,
+      "gs": 17,
+      "pts": 1
     },
     {
       "pos": 8,
       "equipa": "Agd Mêda",
-      "j": 3,
+      "j": 4,
       "v": 0,
       "e": 0,
-      "d": 3,
+      "d": 4,
       "gm": 7,
-      "gs": 36,
+      "gs": 52,
       "pts": 0
     }
   ],
@@ -233,28 +233,40 @@
           "casa": "Adrc Aguiar Beira/Viagens Victor Correia",
           "fora": "Sc Sabugal",
           "data": "12 dez",
-          "hora": "21:00",
+          "golos": [
+            1,
+            8
+          ],
           "local": "Pav. Municipal Penalva do Castelo"
         },
         {
           "casa": "Gcr Casal Cinza",
           "fora": "Agd Mêda",
           "data": "12 dez",
-          "hora": "21:00",
+          "golos": [
+            16,
+            0
+          ],
           "local": "Pavilhão de Casal de Cinza"
         },
         {
           "casa": "Crc Lageosa Mondego - A.",
           "fora": "Adrc Penaverdense",
           "data": "12 dez",
-          "hora": "21:00",
+          "golos": [
+            2,
+            2
+          ],
           "local": "Pav. Municipal Celorico da Beira"
         },
         {
           "casa": "Gd Sameiro",
           "fora": "Acd Estrela Almeida",
           "data": "12 dez",
-          "hora": "21:00",
+          "golos": [
+            4,
+            2
+          ],
           "local": "Pav. Desportivo de Manteigas"
         }
       ]
