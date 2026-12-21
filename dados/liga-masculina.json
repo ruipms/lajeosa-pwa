@@ -1,92 +1,92 @@
 {
-  "atualizado": "2026-12-15",
+  "atualizado": "2026-12-21",
   "classificacao": [
     {
       "pos": 1,
-      "equipa": "Sc Sabugal",
-      "j": 4,
-      "v": 3,
+      "equipa": "Gd Sameiro",
+      "j": 5,
+      "v": 4,
       "e": 1,
       "d": 0,
-      "gm": 28,
-      "gs": 5,
-      "pts": 10
+      "gm": 17,
+      "gs": 9,
+      "pts": 13
     },
     {
       "pos": 2,
-      "equipa": "Gd Sameiro",
-      "j": 4,
-      "v": 3,
+      "equipa": "Sc Sabugal",
+      "j": 5,
+      "v": 4,
       "e": 1,
       "d": 0,
-      "gm": 13,
-      "gs": 7,
-      "pts": 10
+      "gm": 35,
+      "gs": 11,
+      "pts": 13
     },
     {
       "pos": 3,
       "equipa": "Acd Estrela Almeida",
-      "j": 4,
-      "v": 2,
+      "j": 5,
+      "v": 3,
       "e": 1,
       "d": 1,
-      "gm": 15,
-      "gs": 10,
-      "pts": 7
+      "gm": 21,
+      "gs": 12,
+      "pts": 10
     },
     {
       "pos": 4,
       "equipa": "Adrc Aguiar Beira/Viagens Victor Correia",
-      "j": 4,
+      "j": 5,
       "v": 2,
       "e": 1,
-      "d": 1,
-      "gm": 26,
-      "gs": 18,
+      "d": 2,
+      "gm": 28,
+      "gs": 24,
       "pts": 7
     },
     {
       "pos": 5,
       "equipa": "Gcr Casal Cinza",
-      "j": 4,
+      "j": 5,
       "v": 2,
       "e": 0,
-      "d": 2,
-      "gm": 24,
-      "gs": 9,
+      "d": 3,
+      "gm": 30,
+      "gs": 16,
       "pts": 6
     },
     {
       "pos": 6,
-      "equipa": "Adrc Penaverdense",
-      "j": 4,
+      "equipa": "Crc Lageosa Mondego - A.",
+      "j": 5,
       "v": 1,
       "e": 1,
-      "d": 2,
-      "gm": 11,
-      "gs": 14,
+      "d": 3,
+      "gm": 18,
+      "gs": 18,
       "pts": 4
     },
     {
       "pos": 7,
-      "equipa": "Crc Lageosa Mondego - A.",
-      "j": 4,
-      "v": 0,
+      "equipa": "Adrc Penaverdense",
+      "j": 5,
+      "v": 1,
       "e": 1,
       "d": 3,
-      "gm": 8,
-      "gs": 17,
-      "pts": 1
+      "gm": 13,
+      "gs": 18,
+      "pts": 4
     },
     {
       "pos": 8,
       "equipa": "Agd Mêda",
-      "j": 4,
+      "j": 5,
       "v": 0,
       "e": 0,
-      "d": 4,
-      "gm": 7,
-      "gs": 52,
+      "d": 5,
+      "gm": 8,
+      "gs": 62,
       "pts": 0
     }
   ],
@@ -278,28 +278,40 @@
           "casa": "Acd Estrela Almeida",
           "fora": "Adrc Aguiar Beira/Viagens Victor Correia",
           "data": "19 dez",
-          "hora": "21:00",
+          "golos": [
+            6,
+            2
+          ],
           "local": "Pav. Gimnodesportivo Almeida"
         },
         {
           "casa": "Sc Sabugal",
           "fora": "Gcr Casal Cinza",
           "data": "19 dez",
-          "hora": "21:00",
+          "golos": [
+            7,
+            6
+          ],
           "local": "Pav. Municipal do Sabugal"
         },
         {
           "casa": "Adrc Penaverdense",
           "fora": "Gd Sameiro",
           "data": "19 dez",
-          "hora": "21:00",
-          "local": "Pav. Escola Secundária Fornos Alg."
+          "golos": [
+            2,
+            4
+          ],
+          "local": "Pav. Multiusos de Trancoso"
         },
         {
           "casa": "Agd Mêda",
           "fora": "Crc Lageosa Mondego - A.",
           "data": "19 dez",
-          "hora": "21:00",
+          "golos": [
+            1,
+            10
+          ],
           "local": "Pav. Gimnodesportivo Municipal Meda"
         }
       ]
