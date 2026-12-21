@@ -419,7 +419,7 @@
       var m = MESES.indexOf(p[1]);
       return ((m >= 6 ? anoInicio : anoInicio + 1) * 12 + m) * 40 + parseInt(p[0], 10);
     }
-    var proximo = null;
+    /*var proximo = null;
     jornadas.forEach(function (j, i) {
       j.jogos.forEach(function (x) {
         if (foiJogado(x)) return;
@@ -427,7 +427,29 @@
         if (proximo === null || o < proximo.o) proximo = { o: o, i: i };
       });
     });
-    sel = proximo ? proximo.i : jornadas.length - 1;
+    sel = proximo ? proximo.i : jornadas.length - 1;*/
+
+    /* abre na jornada com mais jogos na próxima data por disputar */
+
+    /* Novo codigo para abrir na jornada mais recente */
+var menorData = null;
+jornadas.forEach(function (j) {
+  j.jogos.forEach(function (x) {
+    if (foiJogado(x)) return;
+    var o = ordem(x.data);
+    if (menorData === null || o < menorData) menorData = o;
+  });
+});
+sel = jornadas.length - 1;
+if (menorData !== null) {
+  var melhor = 0;
+  jornadas.forEach(function (j, i) {
+    var n = j.jogos.filter(function (x) {
+      return !foiJogado(x) && ordem(x.data) === menorData;
+    }).length;
+    if (n > melhor) { melhor = n; sel = i; }
+  });
+} /*Fim do novo codigo para abrir na jornada mais recente */
 
     document.getElementById("tabela-classificacao").innerHTML = tabelaClassificacao(d.classificacao);
     document.getElementById("liga-nota").textContent =
