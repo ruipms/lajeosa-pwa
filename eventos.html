@@ -92,6 +92,18 @@
             border-left: 3px solid var(--dourado);
         }
 
+        /* Imagem de um evento */
+        .event-image {
+            display: block;
+            width: 100%;
+            max-width: 520px;
+            height: auto;
+            margin: 12px auto 4px auto;
+            border-radius: 16px;
+            border: 1px solid rgba(227,193,90,0.4);
+            box-shadow: 0 0 12px rgba(227,193,90,0.35);
+        }
+
         /* Botão mostrar todos */
         .show-all {
             background-color: var(--cor-cartao-base) !important;
@@ -127,20 +139,21 @@
     <p>Carregue num mês para ver os eventos programados</p>
 </div>
 
-<!-- Dezembro -->
+<!-- Dezembro 
 <div class="month-button" onclick="toggleEvents('dez2026')">
     🗓️ Dezembro 2026 <span>▶</span>
 </div>
 <div id="dez2026" class="events-content">
     <p class="event-item">19 — Jantar de Natal dos Homens</p>
-</div>
+</div> -->
 
 <!-- Janeiro -->
 <div class="month-button" onclick="toggleEvents('jan2027')">
     🗓️ Janeiro 2027 <span>▶</span>
 </div>
 <div id="jan2027" class="events-content">
-    <p class="event-item">9 — Jantar das Rainhas</p>
+    <p class="event-item">9 — Jantar das Rainhas, às 20h00</p>
+    <img class="event-image" src="assets/jantarrainhas.jpg" alt="Cartaz do Jantar das Rainhas — 9 de janeiro, às 20h00" loading="lazy">
 </div>
 
 <!-- Abril -->
