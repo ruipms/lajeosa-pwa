@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Analytics V4 - Lajeosa do Mondego</title>
+
+<link rel="icon" href="assets/brasao.png">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+:root{
+    --verde:#0F3D2E;
+    --verde-card:#1F5C45;
+    --dourado:#D4AF37;
+    --azul:#5DADE2;
+    --subida:#7DDBA3;
+    --descida:#FF8A8A;
+    --brilho:0 0 12px rgba(212,175,55,.35);
+}
+
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    background:var(--verde);
+    color:#fff;
+    font-family:Arial,sans-serif;
+    text-align:center;
+}
+
+header{padding:20px}
+header img{width:120px;max-width:40vw}
+
+h1{color:var(--dourado);margin:10px 0 0}
+
+.sub{color:var(--dourado);margin:6px 0 0}
+.atualizado{font-size:12px;opacity:.7;margin-top:6px}
+
+.btn-voltar{
+    display:inline-block;
+    margin-top:15px;
+    padding:10px 18px;
+    border-radius:18px;
+    background:var(--verde-card);
+    border-left:4px solid var(--dourado);
+    cursor:pointer;
+    color:var(--dourado);
+    box-shadow:var(--brilho);
+}
+
+/* ---------- Seletor de período ---------- */
+
+.periodo{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:8px;
+    margin:18px 12px 0;
+}
+
+.periodo button{
+    font:inherit;
+    font-weight:bold;
+    padding:9px 16px;
+    border-radius:14px;
+    border:1px solid rgba(212,175,55,.5);
+    background:transparent;
+    color:#fff;
+    cursor:pointer;
+}
+
+.periodo button[aria-pressed="true"]{
+    background:var(--dourado);
+    color:var(--verde);
+}
+
+.periodo button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+.comparacao{font-size:13px;opacity:.75;margin-top:10px}
+
+/* ---------- Estrutura ---------- */
+
+main{transition:opacity .2s}
+body.a-carregar main{opacity:.45}
+
+.sec-title{
+    color:var(--dourado);
+    margin:40px 16px 20px;
+}
+
+.sec-sub{
+    max-width:640px;
+    margin:-8px auto 20px;
+    padding:0 16px;
+    font-size:14px;
+    opacity:.75;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:16px;
+    padding:0 20px;
+    max-width:1100px;
+    margin:0 auto;
+}
+
+.grid.insights{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid.duo{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+
+.card,.card-small{
+    background:var(--verde-card);
+    border-radius:18px;
+    border-left:4px solid var(--dourado);
+    box-shadow:var(--brilho);
+}
+
+.card{padding:20px}
+.card i{font-size:30px;color:var(--dourado);margin-bottom:10px}
+.card h3{margin:10px 0 0;color:var(--dourado);font-size:16px}
+
+.valor{font-size:34px;font-weight:bold}
+
+.delta{
+    display:block;
+    margin-top:8px;
+    font-size:13px;
+    font-weight:bold;
+}
+.delta.up{color:var(--subida)}
+.delta.down{color:var(--descida)}
+.delta.neutro{opacity:.6;font-weight:normal}
+.delta small{font-weight:normal;opacity:.75}
+
+.card-small{padding:18px}
+.card-small h4{color:var(--dourado);margin:0 0 10px}
+
+.dev-pct{font-size:42px;font-weight:bold;line-height:1.1}
+.dev-users{opacity:.85;margin-top:4px}
+
+.insight{text-align:left;line-height:1.4}
+
+/* ---------- Agora ---------- */
+
+.live{
+    max-width:1060px;
+    margin:0 auto;
+    padding:20px;
+    border-radius:18px;
+    border-left:4px solid var(--dourado);
+    background:var(--verde-card);
+    box-shadow:var(--brilho);
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:center;
+    gap:14px 30px;
+    width:calc(100% - 40px);
+}
+
+.live-numero{display:flex;align-items:center;gap:12px;font-size:20px}
+.live-numero b{font-size:44px;color:var(--dourado);line-height:1}
+
+.ponto{
+    width:14px;height:14px;border-radius:50%;
+    background:var(--subida);
+    box-shadow:0 0 0 0 rgba(125,219,163,.7);
+    animation:pulso 2s infinite;
+}
+
+@keyframes pulso{
+    0%{box-shadow:0 0 0 0 rgba(125,219,163,.7)}
+    70%{box-shadow:0 0 0 12px rgba(125,219,163,0)}
+    100%{box-shadow:0 0 0 0 rgba(125,219,163,0)}
+}
+
+@media (prefers-reduced-motion:reduce){.ponto{animation:none}}
+
+.live-paginas{text-align:left;font-size:14px;line-height:1.7}
+.live-paginas span{color:var(--dourado);font-weight:bold}
+
+/* ---------- Gráficos ---------- */
+
+.chart-card{
+    background:var(--verde-card);
+    border-radius:18px;
+    padding:16px;
+    margin:0 auto;
+    width:92%;
+    max-width:1060px;
+    height:320px;
+    position:relative;
+    box-shadow:var(--brilho);
+}
+.chart-card.alto{height:420px}
+.chart-card.meio{width:100%;max-width:none;height:320px}
+
+/* ---------- Tabelas ---------- */
+
+.tabela-wrap{
+    width:92%;
+    max-width:1060px;
+    margin:auto;
+    overflow-x:auto;
+    border-radius:18px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:var(--verde-card);
+}
+th{background:rgba(0,0,0,.15);color:var(--dourado);padding:12px}
+td{padding:10px;border-bottom:1px solid rgba(255,255,255,.08);word-break:break-word}
+td:last-child{font-weight:bold;color:var(--dourado)}
+td:first-child,th:first-child{text-align:left}
+tr:hover{background:rgba(255,255,255,.04)}
+
+.barra{
+    height:6px;
+    margin-top:6px;
+    border-radius:3px;
+    background:rgba(255,255,255,.12);
+    overflow:hidden;
+}
+.barra span{display:block;height:100%;background:var(--dourado);border-radius:3px}
+
+.vazio{padding:16px;opacity:.7}
+
+.erro{
+    margin:14px auto 0;
+    max-width:760px;
+    padding:14px 16px;
+    border-radius:14px;
+    background:rgba(255,138,138,.15);
+    border-left:4px solid var(--descida);
+    color:#ffd0d0;
+    text-align:left;
+    font-size:14px;
+}
+
+footer{padding:30px 20px;color:var(--dourado);opacity:.75}
+
+@media(max-width:600px){
+    .grid{padding:0 12px;gap:12px}
+    .valor{font-size:28px}
+    .chart-card{width:94%;height:280px}
+    .chart-card.alto{height:380px}
+    .tabela-wrap{width:94%}
+    th,td{padding:9px 6px;font-size:14px}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- CABEÇALHO -->
+<header>
+    <img src="assets/brasao.png" alt="Brasão" onerror="this.style.display='none'">
+    <h1>📊 Analytics V4</h1>
+    <p class="sub">Dashboard completa da PWA</p>
+    <div class="atualizado" id="atualizado"></div>
+
+    <div class="periodo" id="periodo" role="group" aria-label="Período">
+        <button type="button" data-d="7">7 dias</button>
+        <button type="button" data-d="14">14 dias</button>
+        <button type="button" data-d="30">30 dias</button>
+        <button type="button" data-d="90">90 dias</button>
+        <button type="button" id="btnAtualizar" aria-label="Atualizar dados">🔄 Atualizar</button>
+    </div>
+    <div class="comparacao" id="comparacao"></div>
+
+    <div class="btn-voltar" onclick="window.location.href='index.html'">⬅ Voltar</div>
+    <div id="avisos"></div>
+</header>
+
+<main id="conteudo">
+
+<!-- AGORA -->
+<h2 class="sec-title">🟢 Agora na app</h2>
+<div id="agora"></div>
+
+<!-- RESUMO -->
+<h2 class="sec-title">📌 Resumo do período</h2>
+<div id="kpis" class="grid"></div>
+
+<!-- INSIGHTS -->
+<h2 class="sec-title">💡 O que descobrimos</h2>
+<div id="insights" class="grid insights"></div>
+
+<!-- PWA -->
+<h2 class="sec-title">📲 A app instalada</h2>
+<div id="pwa" class="grid"></div>
+
+<!-- EVOLUÇÃO -->
+<h2 class="sec-title">📈 Evolução por dia</h2>
+<div class="chart-card"><canvas id="graficoDaily"></canvas></div>
+
+<!-- QUEM -->
+<h2 class="sec-title">👥 Quem nos visita</h2>
+<div class="grid duo">
+    <div>
+        <div class="chart-card meio"><canvas id="graficoNovos"></canvas></div>
+    </div>
+    <div>
+        <div class="chart-card meio"><canvas id="graficoDevices"></canvas></div>
+    </div>
+</div>
+<div id="dispositivos" class="grid" style="margin-top:16px"></div>
+
+<!-- QUANDO -->
+<h2 class="sec-title">⏰ Quando visitam</h2>
+<p class="sec-sub">Sessões por hora do dia e por dia da semana.</p>
+<div class="grid duo">
+    <div class="chart-card meio"><canvas id="graficoHoras"></canvas></div>
+    <div class="chart-card meio"><canvas id="graficoDias"></canvas></div>
+</div>
+
+<!-- ORIGEM -->
+<h2 class="sec-title">🧭 De onde vêm</h2>
+<div class="grid duo">
+    <div class="chart-card meio"><canvas id="graficoCanais"></canvas></div>
+    <div class="tabela-wrap" style="width:100%"><table id="tabelaOrigens"></table></div>
+</div>
+
+<!-- PÁGINAS -->
+<h2 class="sec-title">📄 Páginas</h2>
+<div class="tabela-wrap"><table id="tabelaPaginas"></table></div>
+
+<h2 class="sec-title">📊 Visualizações por página</h2>
+<div class="chart-card alto"><canvas id="graficoPaginas"></canvas></div>
+
+<h2 class="sec-title">🚪 Por onde entram</h2>
+<p class="sec-sub">Primeira página que as pessoas veem em cada sessão.</p>
+<div class="tabela-wrap"><table id="tabelaEntrada"></table></div>
+
+<!-- TECNOLOGIA -->
+<h2 class="sec-title">💻 Tecnologia</h2>
+<div class="grid duo">
+    <div class="chart-card meio"><canvas id="graficoSO"></canvas></div>
+    <div class="tabela-wrap" style="width:100%"><table id="tabelaNavegadores"></table></div>
+</div>
+<h3 class="sec-title" style="margin-top:30px">🗣️ Idiomas</h3>
+<div class="tabela-wrap"><table id="tabelaIdiomas"></table></div>
+
+<!-- GEOGRAFIA -->
+<h2 class="sec-title">🌍 Países</h2>
+<div class="tabela-wrap"><table id="tabelaPaises"></table></div>
+
+<h2 class="sec-title">🗺️ Regiões</h2>
+<div class="tabela-wrap"><table id="tabelaRegioes"></table></div>
+
+<h2 class="sec-title">📍 Cidades</h2>
+<div class="tabela-wrap"><table id="tabelaCidades"></table></div>
+
+<!-- EVENTOS -->
+<h2 class="sec-title">⚡ Eventos</h2>
+<div class="tabela-wrap"><table id="tabelaEventos"></table></div>
+
+</main>
+
+<footer>📊 Analytics V4 · Lajeosa do Mondego</footer>
+
+<script>
+
+const API = "https://small-glade-3bb9.ruijpms.workers.dev/?feed=analytics-full";
+
+Chart.defaults.color = "#FFFFFF";
+Chart.defaults.borderColor = "rgba(255,255,255,0.15)";
+
+let dias = 30;
+try{
+    const guardado = Number(localStorage.getItem("analytics_dias"));
+    if([7, 14, 30, 90].includes(guardado)) dias = guardado;
+}catch(_){}
+
+/* ============================
+   UTILITÁRIOS
+============================ */
+
+const $ = id => document.getElementById(id);
+
+const esc = s => String(s).replace(/[&<>"']/g, c => (
+    {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]
+));
+
+const fmt = n => Number(n).toLocaleString("pt-PT");
+
+const pct = (v, t) => t ? Math.round(v / t * 100) : 0;
+
+const linhas = bloco => (bloco && bloco.rows) ? bloco.rows : [];
+
+const dimensao = r => r.dimensionValues[0].value;
+
+const metrica = (r, i = 0) =>
+    (r && r.metricValues && r.metricValues[i]) ? (Number(r.metricValues[i].value) || 0) : 0;
+
+const seguro = fn => { try{ fn(); }catch(e){ console.error(e); } };
+
+const porcento1 = v => (v * 100).toFixed(1).replace(".", ",") + "%";
+
+function segundos(s){
+    s = Math.round(s);
+    const m = Math.floor(s / 60), r = s % 60;
+    return m ? `${m}m ${String(r).padStart(2, "0")}s` : `${r}s`;
+}
+
+/* variação face ao período anterior */
+function delta(atual, anterior){
+
+    if(!anterior){
+        return `<span class="delta neutro">sem período anterior</span>`;
+    }
+
+    const v = (atual - anterior) / anterior * 100;
+
+    if(Math.abs(v) < 0.5){
+        return `<span class="delta neutro">= igual ao período anterior</span>`;
+    }
+
+    const sobe = v > 0;
+
+    return `<span class="delta ${sobe ? "up" : "down"}">${sobe ? "▲" : "▼"} ${Math.abs(v).toFixed(0)}% <small>vs período anterior</small></span>`;
+}
+
+const MEDALHAS = ["🥇", "🥈", "🥉"];
+
+const PALETA = ["#D4AF37", "#5DADE2", "#B07CFF", "#FF7A9A", "#7DDBA3", "#F5A25D", "#9BB5AA"];
+
+/* ============================
+   NOMES AMIGÁVEIS — PÁGINAS
+============================ */
+
+const NOMES_PAGINAS = {
+    index:"Página Inicial",
+    seguranca:"Segurança",
+    transito:"Trânsito",
+    combustiveis:"Combustíveis",
+    meteocritico:"Meteo Crítico",
+    meteorologia:"Meteorologia",
+    clube:"Clube CRC",
+    clube_masculino:"Clube · Masculino",
+    clube_feminino:"Clube · Feminino",
+    clube_formacao:"Clube · Formação",
+    historia_clube:"História do Clube",
+    historia:"História",
+    epocamasculina:"Época Masculina",
+    epocafeminina:"Época Feminina",
+    senior_avisos:"Seniores · Avisos",
+    senior_plantel:"Seniores · Plantel",
+    senior_jogos:"Seniores · Jogos",
+    seniorfem_avisos:"Seniores Fem. · Avisos",
+    seniorfem_plantel:"Seniores Fem. · Plantel",
+    seniorfem_tecnica:"Seniores Fem. · Equipa Técnica",
+    seniorfem_calendario:"Seniores Fem. · Calendário",
+    incendios:"Incêndios",
+    ocorrencias:"Ocorrências",
+    policia:"Polícia",
+    junta:"Junta de Freguesia",
+    noticias:"Notícias",
+    tiroaoalvo:"Tiro ao Alvo",
+    aplicacao:"Aplicação",
+    redessociais:"Redes Sociais",
+    associacoes:"Associações",
+    servicos:"Serviços",
+    horarios:"Horários",
+    comboios:"Comboios",
+    comboio:"Comboios",
+    pontos:"Pontos de Interesse",
+    falarcomigo:"Falar Comigo",
+    changelog:"Novidades",
+    crc_runner_vertical:"CRC Runner",
+    alss:"ALSS",
+    analytics:"Analytics"
+};
+
+function chavePagina(caminho){
+
+    let nome = String(caminho || "")
+        .split("?")[0]
+        .split("#")[0]
+        .replace(/\/+$/, "")
+        .split("/").pop()
+        .replace(/\.html?$/i, "")
+        .toLowerCase();
+
+    if(!nome || nome === "lajeosa-pwa") nome = "index";
+
+    return nome.replace(/\d+$/, "");
+}
+
+function limparNomePagina(caminho){
+
+    const chave = chavePagina(caminho);
+
+    if(NOMES_PAGINAS[chave]) return NOMES_PAGINAS[chave];
+
+    return chave
+        .replace(/[_-]+/g, " ")
+        .replace(/\b\w/g, c => c.toUpperCase());
+}
+
+/* junta páginas com o mesmo nome (ex.: "/" + index.html) e soma até 3 métricas */
+function agruparPaginas(bloco){
+
+    const mapa = {};
+
+    linhas(bloco).forEach(r => {
+        const nome = limparNomePagina(dimensao(r));
+        const m = mapa[nome] || (mapa[nome] = { nome, vistas:0, users:0, tempo:0 });
+        m.vistas += metrica(r, 0);
+        m.users  += metrica(r, 1);
+        m.tempo  += metrica(r, 2);
+    });
+
+    return Object.values(mapa).sort((a, b) => b.vistas - a.vistas);
+}
+
+/* ============================
+   NOMES AMIGÁVEIS — EVENTOS
+============================ */
+
+const NOMES_EVENTOS = {
+    page_view:"Visualizações de Página",
+    user_engagement:"Interação do Utilizador",
+    scroll:"Rolagem da Página",
+    pwa_launch_icon:"Abertura pela PWA",
+    pwa_return_open:"Regresso à PWA",
+    pwa_active_tick:"Atividade na PWA",
+    pwa_first_open:"Primeira Abertura da PWA",
+    pwa_install:"Instalação da PWA",
+    pwa_update_trigger:"Atualização da PWA",
+    pwa_open_facebook:"Abertura do Facebook",
+    pwa_open_instagram:"Abertura do Instagram",
+    session_start:"Início de Sessão",
+    first_visit:"Primeira Visita",
+    click:"Cliques"
+};
+
+function limparNomeEvento(evento){
+    return NOMES_EVENTOS[evento]
+        || String(evento).replace(/_/g, " ").replace(/^\w/, c => c.toUpperCase());
+}
+
+/* ============================
+   PAÍSES COM BANDEIRAS
+============================ */
+
+const PAISES = {
+    "Portugal":["Portugal","PT"],
+    "United States":["Estados Unidos","US"],
+    "France":["França","FR"],
+    "Switzerland":["Suíça","CH"],
+    "Germany":["Alemanha","DE"],
+    "Ireland":["Irlanda","IE"],
+    "Sweden":["Suécia","SE"],
+    "Spain":["Espanha","ES"],
+    "United Kingdom":["Reino Unido","GB"],
+    "Brazil":["Brasil","BR"],
+    "Luxembourg":["Luxemburgo","LU"],
+    "Belgium":["Bélgica","BE"],
+    "Netherlands":["Países Baixos","NL"],
+    "Italy":["Itália","IT"],
+    "Canada":["Canadá","CA"],
+    "Angola":["Angola","AO"],
+    "Mozambique":["Moçambique","MZ"],
+    "Cape Verde":["Cabo Verde","CV"],
+    "Andorra":["Andorra","AD"],
+    "Austria":["Áustria","AT"],
+    "Denmark":["Dinamarca","DK"],
+    "Norway":["Noruega","NO"],
+    "Finland":["Finlândia","FI"],
+    "Poland":["Polónia","PL"],
+    "Romania":["Roménia","RO"],
+    "Ukraine":["Ucrânia","UA"],
+    "Russia":["Rússia","RU"],
+    "China":["China","CN"],
+    "Japan":["Japão","JP"],
+    "India":["Índia","IN"],
+    "Australia":["Austrália","AU"],
+    "Mexico":["México","MX"],
+    "Argentina":["Argentina","AR"],
+    "Venezuela":["Venezuela","VE"],
+    "Morocco":["Marrocos","MA"],
+    "South Africa":["África do Sul","ZA"]
+};
+
+const bandeira = codigo =>
+    String.fromCodePoint(...[...codigo].map(c => 127397 + c.charCodeAt(0)));
+
+function nomePais(pais){
+    const p = PAISES[pais];
+    if(p) return bandeira(p[1]) + " " + p[0];
+    return "🌐 " + (pais && pais !== "(not set)" ? pais : "Desconhecido");
+}
+
+/* ============================
+   DISPOSITIVOS, CANAIS, IDIOMAS
+============================ */
+
+const DISPOSITIVOS = {
+    mobile:{ nome:"Mobile", emoji:"📱", cor:"#D4AF37", artigo:"telemóvel" },
+    desktop:{ nome:"Desktop", emoji:"💻", cor:"#5DADE2", artigo:"computador" },
+    tablet:{ nome:"Tablet", emoji:"📲", cor:"#B07CFF", artigo:"tablet" },
+    smart_tv:{ nome:"Smart TV", emoji:"📺", cor:"#FF7A9A", artigo:"smart TV" }
+};
+
+const infoDisp = k => DISPOSITIVOS[k] || {
+    nome:String(k).replace(/_/g, " ").replace(/^\w/, c => c.toUpperCase()),
+    emoji:"🖥️", cor:"#9BB5AA", artigo:String(k)
+};
+
+const CANAIS = {
+    "Direct":"Acesso direto",
+    "Organic Search":"Pesquisa (Google, etc.)",
+    "Organic Social":"Redes sociais",
+    "Paid Social":"Redes sociais pagas",
+    "Paid Search":"Pesquisa paga",
+    "Referral":"Outros sites",
+    "Email":"Email",
+    "Display":"Anúncios gráficos",
+    "Organic Video":"Vídeo",
+    "Unassigned":"Não atribuído",
+    "(not set)":"Não atribuído"
+};
+
+const nomeCanal = c => CANAIS[c] || c;
+
+function nomeOrigem(o){
+    return String(o)
+        .replace("(direct) / (none)", "Acesso direto")
+        .replace("(not set)", "Não atribuído");
+}
+
+function nomeIdioma(codigo){
+    try{
+        if(!codigo || codigo === "(not set)") return "Desconhecido";
+        const nome = new Intl.DisplayNames(["pt-PT"], { type:"language" }).of(codigo);
+        return nome ? nome.charAt(0).toUpperCase() + nome.slice(1) : codigo;
+    }catch(_){
+        return codigo;
+    }
+}
+
+/* ============================
+   TABELAS E GRÁFICOS
+============================ */
+
+function tabela(id, cabecalhos, itens){
+
+    $(id).innerHTML =
+        "<tr>" + cabecalhos.map(c => `<th>${c}</th>`).join("") + "</tr>" +
+        (itens.length
+            ? itens.map(l => "<tr>" + l.map(c => `<td>${c}</td>`).join("") + "</tr>").join("")
+            : `<tr><td colspan="${cabecalhos.length}" class="vazio">Sem dados neste período.</td></tr>`);
+}
+
+const barra = (v, t) =>
+    `${pct(v, t)}%<div class="barra"><span style="width:${pct(v, t)}%"></span></div>`;
+
+function criarGrafico(id, config){
+    const existente = Chart.getChart(id);
+    if(existente) existente.destroy();
+    new Chart($(id), config);
+}
+
+function titulo(texto){
+    return { display:true, text:texto, color:"#D4AF37", font:{ size:15 } };
+}
+
+function graficoBarras(id, rotulos, valores, opcoes){
+
+    opcoes = opcoes || {};
+
+    criarGrafico(id, {
+        type:"bar",
+        data:{
+            labels:rotulos,
+            datasets:[{
+                label:opcoes.rotulo || "Valor",
+                data:valores,
+                backgroundColor:opcoes.cor || "#D4AF37",
+                borderRadius:6
+            }]
+        },
+        options:{
+            indexAxis:opcoes.horizontal ? "y" : "x",
+            responsive:true,
+            maintainAspectRatio:false,
+            plugins:{
+                legend:{ display:false },
+                title:opcoes.titulo ? titulo(opcoes.titulo) : { display:false }
+            },
+            scales:{
+                x:{
+                    beginAtZero:true,
+                    ticks:{ color:"#FFFFFF", precision:0, maxRotation:0, autoSkip:true },
+                    grid:{ display:!opcoes.horizontal ? false : true }
+                },
+                y:{
+                    beginAtZero:true,
+                    ticks:{ color:"#FFFFFF", precision:0 },
+                    grid:{ display:opcoes.horizontal ? false : true }
+                }
+            }
+        }
+    });
+}
+
+function graficoDonut(id, rotulos, valores, cores, nomeTitulo){
+
+    const total = valores.reduce((s, v) => s + v, 0);
+
+    criarGrafico(id, {
+        type:"doughnut",
+        data:{
+            labels:rotulos,
+            datasets:[{
+                data:valores,
+                backgroundColor:cores,
+                borderColor:"#1F5C45",
+                borderWidth:3
+            }]
+        },
+        options:{
+            responsive:true,
+            maintainAspectRatio:false,
+            cutout:"60%",
+            plugins:{
+                title:titulo(nomeTitulo),
+                legend:{ position:"bottom", labels:{ color:"#FFFFFF", padding:14 } },
+                tooltip:{
+                    callbacks:{
+                        label:c => ` ${c.label}: ${fmt(c.raw)} (${pct(c.raw, total)}%)`
+                    }
+                }
+            }
+        }
+    });
+}
+
+/* ============================
+   RENDER — AGORA
+============================ */
+
+function renderAgora(data){
+
+    const rt = data.realtime || {};
+    const total = metrica(linhas(rt.total)[0], 0);
+    const ecras = linhas(rt.pages)
+        .map(r => ({ nome:dimensao(r), valor:metrica(r) }))
+        .filter(e => e.nome && e.nome !== "(not set)");
+
+    if(!rt.total){
+        $("agora").innerHTML =
+            `<div class="card-small" style="max-width:520px;margin:0 auto">Não foi possível obter os dados em tempo real.</div>`;
+        return;
+    }
+
+    $("agora").innerHTML = `
+        <div class="live">
+            <div class="live-numero">
+                <span class="ponto"></span>
+                <b>${fmt(total)}</b>
+                <span>${total === 1 ? "pessoa a usar" : "pessoas a usar"}<br>a app (últimos 30 min)</span>
+            </div>
+            ${ecras.length ? `
+            <div class="live-paginas">
+                ${ecras.map(e => `<div><span>${fmt(e.valor)}</span> · ${esc(e.nome)}</div>`).join("")}
+            </div>` : ""}
+        </div>`;
+}
+
+/* ============================
+   RENDER — PRINCIPAL
+============================ */
+
+function renderResumo(data){
+
+    const linhasOv = linhas(data.overview);
+    const atual    = linhasOv.find(r => dimensao(r) === "date_range_0") || linhasOv[0];
+    const anterior = linhasOv.find(r => dimensao(r) === "date_range_1");
+
+    const m = (r, i) => r ? metrica(r, i) : 0;
+
+    const itens = [
+        ["fa-users",      "👥 Utilizadores",          fmt(m(atual, 0)),              delta(m(atual, 0), m(anterior, 0))],
+        ["fa-user-plus",  "🆕 Novos utilizadores",     fmt(m(atual, 1)),              delta(m(atual, 1), m(anterior, 1))],
+        ["fa-play",       "▶️ Sessões",                fmt(m(atual, 2)),              delta(m(atual, 2), m(anterior, 2))],
+        ["fa-eye",        "📄 Visualizações",          fmt(m(atual, 3)),              delta(m(atual, 3), m(anterior, 3))],
+        ["fa-bolt",       "⚡ Eventos",                fmt(m(atual, 4)),              delta(m(atual, 4), m(anterior, 4))],
+        ["fa-hand-pointer","🤝 Taxa de envolvimento",  porcento1(m(atual, 5)),        delta(m(atual, 5), m(anterior, 5))],
+        ["fa-clock",      "⏱️ Duração média da sessão", segundos(m(atual, 6)),         delta(m(atual, 6), m(anterior, 6))],
+        ["fa-layer-group","📚 Páginas por sessão",     m(atual, 7).toFixed(1).replace(".", ","), delta(m(atual, 7), m(anterior, 7))]
+    ];
+
+    $("kpis").innerHTML = itens.map(i => `
+        <div class="card">
+            <i class="fas ${i[0]}"></i>
+            <div class="valor">${i[2]}</div>
+            <h3>${i[1]}</h3>
+            ${i[3]}
+        </div>`).join("");
+
+    return {
+        utilizadores:m(atual, 0),
+        anterior:m(anterior, 0),
+        novos:m(atual, 1),
+        sessoes:m(atual, 2),
+        duracao:m(atual, 6)
+    };
+}
+
+/* ============================
+   CARREGAR DASHBOARD
+============================ */
+
+async function carregarDashboard(){
+
+    document.body.classList.add("a-carregar");
+    $("avisos").innerHTML = "";
+    $("comparacao").textContent =
+        `Últimos ${dias} dias, comparados com os ${dias} dias anteriores`;
+
+    try{
+
+        const resp = await fetch(`${API}&days=${dias}`, { cache:"no-store" });
+        if(!resp.ok) throw new Error("HTTP " + resp.status);
+
+        const data = await resp.json();
+
+        if(data.erro) throw new Error(data.erro + (data.detalhe ? " — " + data.detalhe : ""));
+
+        if(data.erros && data.erros.length){
+            $("avisos").innerHTML =
+                `<div class="erro">⚠️ Alguns dados não foram carregados: ${esc(data.erros.join(" | "))}</div>`;
+        }
+
+        if(data.updated){
+            $("atualizado").textContent = "Atualizado em " +
+                new Date(data.updated).toLocaleString("pt-PT", {
+                    day:"2-digit", month:"2-digit",
+                    hour:"2-digit", minute:"2-digit"
+                });
+        }
+
+        /* ---------- dados tratados ---------- */
+
+        const dispositivos = linhas(data.devices)
+            .map(r => ({ chave:dimensao(r), valor:metrica(r) }))
+            .sort((a, b) => b.valor - a.valor);
+        const totalDisp = dispositivos.reduce((s, d) => s + d.valor, 0);
+
+        const paginas = agruparPaginas(data.pages);
+        const entradas = agruparPaginas(data.landing);
+
+        const paises = linhas(data.countries)
+            .map(r => ({ nome:dimensao(r), valor:metrica(r) }));
+
+        const regioes = linhas(data.regions)
+            .map(r => ({ nome:dimensao(r), valor:metrica(r) }))
+            .filter(c => c.nome && c.nome !== "(not set)");
+
+        const cidades = linhas(data.cities)
+            .map(r => ({ nome:dimensao(r), valor:metrica(r) }))
+            .filter(c => c.nome && c.nome !== "(not set)");
+
+        const eventos = linhas(data.events)
+            .map(r => ({ chave:dimensao(r), valor:metrica(r, 0), users:metrica(r, 1) }));
+
+        const canais = linhas(data.channels)
+            .map(r => ({ nome:nomeCanal(dimensao(r)), valor:metrica(r) }));
+
+        const origens = linhas(data.sources)
+            .map(r => ({ nome:nomeOrigem(dimensao(r)), valor:metrica(r) }));
+
+        const novosRec = linhas(data.newReturning)
+            .map(r => ({ chave:dimensao(r), valor:metrica(r) }))
+            .filter(r => r.chave === "new" || r.chave === "returning");
+
+        const horas = Array(24).fill(0);
+        linhas(data.hours).forEach(r => {
+            const h = Number(dimensao(r));
+            if(h >= 0 && h < 24) horas[h] = metrica(r);
+        });
+
+        const ORDEM_SEMANA = [1, 2, 3, 4, 5, 6, 0];
+        const NOMES_SEMANA = ["Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo"];
+        const porDiaSemana = Array(7).fill(0);
+        linhas(data.weekdays).forEach(r => { porDiaSemana[Number(dimensao(r))] = metrica(r); });
+        const semana = ORDEM_SEMANA.map(d => porDiaSemana[d]);
+
+        const diario = linhas(data.daily)
+            .map(r => ({
+                data:dimensao(r),
+                users:metrica(r, 0),
+                sessoes:metrica(r, 1),
+                vistas:metrica(r, 2)
+            }))
+            .sort((a, b) => a.data.localeCompare(b.data));
+
+        /* ---------- Agora e resumo ---------- */
+
+        seguro(() => renderAgora(data));
+
+        let resumo = { utilizadores:0, anterior:0, novos:0, sessoes:0, duracao:0 };
+        seguro(() => { resumo = renderResumo(data); });
+
+        /* ---------- Insights ---------- */
+
+        seguro(() => {
+
+            const ins = [];
+
+            if(resumo.anterior){
+                const v = Math.round((resumo.utilizadores - resumo.anterior) / resumo.anterior * 100);
+                ins.push(
+                    v === 0
+                        ? `➖ O número de utilizadores está igual ao período anterior`
+                        : `${v > 0 ? "📈" : "📉"} Os utilizadores ${v > 0 ? "subiram" : "desceram"} ${Math.abs(v)}% face aos ${dias} dias anteriores`
+                );
+            }
+
+            if(dispositivos[0]){
+                const inf = infoDisp(dispositivos[0].chave);
+                ins.push(`${inf.emoji} ${pct(dispositivos[0].valor, totalDisp)}% dos acessos são feitos por ${inf.artigo}`);
+            }
+
+            const totalNR = novosRec.reduce((s, r) => s + r.valor, 0);
+            const rec = novosRec.find(r => r.chave === "returning");
+            if(totalNR && rec){
+                ins.push(`🔁 ${pct(rec.valor, totalNR)}% dos utilizadores já tinham visitado a app antes`);
+            }
+
+            const maxHora = Math.max(...horas);
+            if(maxHora > 0){
+                ins.push(`⏰ O maior movimento é por volta das ${horas.indexOf(maxHora)}h`);
+            }
+
+            const maxDia = Math.max(...semana);
+            if(maxDia > 0){
+                ins.push(`📅 O dia mais forte da semana é ${NOMES_SEMANA[semana.indexOf(maxDia)].toLowerCase()}`);
+            }
+
+            if(paginas[0]){
+                ins.push(`🏆 A página mais visitada é ${esc(paginas[0].nome)}`);
+            }
+
+            if(canais[0]){
+                ins.push(`🧭 A maioria das sessões vem de: ${esc(canais[0].nome)}`);
+            }
+
+            if(paises.length){
+                ins.push(`🌍 Existem visitantes de ${paises.length} ${paises.length === 1 ? "país" : "países"}`);
+            }
+
+            if(cidades[0]){
+                ins.push(`📍 A cidade com mais utilizadores é ${esc(cidades[0].nome)}`);
+            }
+
+            if(resumo.duracao){
+                ins.push(`⏱️ Cada sessão dura em média ${segundos(resumo.duracao)}`);
+            }
+
+            $("insights").innerHTML = ins
+                .map(i => `<div class="card-small insight">${i}</div>`)
+                .join("");
+        });
+
+        /* ---------- App instalada (PWA) ---------- */
+
+        seguro(() => {
+
+            const ev = chave => eventos.find(e => e.chave === chave) || { valor:0, users:0 };
+
+            const redes = ev("pwa_open_facebook").valor + ev("pwa_open_instagram").valor;
+
+            const itens = [
+                ["📲", "Instalações", ev("pwa_install")],
+                ["🚀", "Aberturas pelo ícone", ev("pwa_launch_icon")],
+                ["🆕", "Primeiras aberturas", ev("pwa_first_open")],
+                ["↩️", "Regressos à app", ev("pwa_return_open")],
+                ["🔄", "Atualizações", ev("pwa_update_trigger")],
+                ["🔗", "Cliques nas redes sociais", { valor:redes, users:0 }]
+            ];
+
+            $("pwa").innerHTML = itens.map(i => `
+                <div class="card-small">
+                    <h4>${i[0]} ${i[1]}</h4>
+                    <div class="valor" style="font-size:30px">${fmt(i[2].valor)}</div>
+                    ${i[2].users ? `<div class="dev-users">${fmt(i[2].users)} utilizador${i[2].users === 1 ? "" : "es"}</div>` : ""}
+                </div>`).join("");
+        });
+
+        /* ---------- Evolução diária ---------- */
+
+        seguro(() => {
+
+            criarGrafico("graficoDaily", {
+                type:"line",
+                data:{
+                    labels:diario.map(d => d.data.substring(6, 8) + "/" + d.data.substring(4, 6)),
+                    datasets:[
+                        {
+                            label:"Utilizadores",
+                            data:diario.map(d => d.users),
+                            borderColor:"#D4AF37",
+                            backgroundColor:"rgba(212,175,55,.2)",
+                            pointBackgroundColor:"#D4AF37",
+                            fill:true,
+                            tension:0.3
+                        },
+                        {
+                            label:"Sessões",
+                            data:diario.map(d => d.sessoes),
+                            borderColor:"#5DADE2",
+                            pointBackgroundColor:"#5DADE2",
+                            tension:0.3
+                        },
+                        {
+                            label:"Visualizações",
+                            data:diario.map(d => d.vistas),
+                            borderColor:"#7DDBA3",
+                            pointBackgroundColor:"#7DDBA3",
+                            tension:0.3
+                        }
+                    ]
+                },
+                options:{
+                    responsive:true,
+                    maintainAspectRatio:false,
+                    interaction:{ mode:"index", intersect:false },
+                    plugins:{ legend:{ labels:{ color:"#FFFFFF" } } },
+                    scales:{
+                        x:{ ticks:{ color:"#FFFFFF", maxRotation:0, autoSkip:true, maxTicksLimit:10 } },
+                        y:{ beginAtZero:true, ticks:{ color:"#FFFFFF", precision:0 } }
+                    }
+                }
+            });
+        });
+
+        /* ---------- Novos vs recorrentes e dispositivos ---------- */
+
+        seguro(() => {
+
+            const nomes = { new:"Novos", returning:"Recorrentes" };
+
+            graficoDonut(
+                "graficoNovos",
+                novosRec.map(r => nomes[r.chave]),
+                novosRec.map(r => r.valor),
+                ["#D4AF37", "#5DADE2"],
+                "Novos e recorrentes"
+            );
+
+            graficoDonut(
+                "graficoDevices",
+                dispositivos.map(d => infoDisp(d.chave).nome),
+                dispositivos.map(d => d.valor),
+                dispositivos.map(d => infoDisp(d.chave).cor),
+                "Dispositivos"
+            );
+
+            $("dispositivos").innerHTML = dispositivos.map(d => {
+                const inf = infoDisp(d.chave);
+                return `
+                <div class="card-small">
+                    <h4>${inf.emoji} ${esc(inf.nome)}</h4>
+                    <div class="dev-pct" style="color:${inf.cor}">${pct(d.valor, totalDisp)}%</div>
+                    <div class="dev-users">${fmt(d.valor)} utilizador${d.valor === 1 ? "" : "es"}</div>
+                </div>`;
+            }).join("");
+        });
+
+        /* ---------- Quando visitam ---------- */
+
+        seguro(() => {
+
+            graficoBarras(
+                "graficoHoras",
+                horas.map((_, h) => h + "h"),
+                horas,
+                { rotulo:"Sessões", titulo:"Sessões por hora" }
+            );
+
+            graficoBarras(
+                "graficoDias",
+                NOMES_SEMANA.map(n => n.substring(0, 3)),
+                semana,
+                { rotulo:"Sessões", titulo:"Sessões por dia da semana", cor:"#5DADE2" }
+            );
+        });
+
+        /* ---------- Origem ---------- */
+
+        seguro(() => {
+
+            graficoBarras(
+                "graficoCanais",
+                canais.map(c => c.nome),
+                canais.map(c => c.valor),
+                { horizontal:true, rotulo:"Sessões", titulo:"Sessões por canal", cor:"#B07CFF" }
+            );
+
+            const totalOrigens = origens.reduce((s, o) => s + o.valor, 0);
+
+            tabela(
+                "tabelaOrigens", ["Origem", "Sessões", "%"],
+                origens.map(o => [esc(o.nome), fmt(o.valor), barra(o.valor, totalOrigens)])
+            );
+        });
+
+        /* ---------- Páginas ---------- */
+
+        seguro(() => {
+
+            tabela(
+                "tabelaPaginas", ["Página", "Vistas", "Utilizadores", "Tempo médio"],
+                paginas.slice(0, 20).map(p => [
+                    esc(p.nome),
+                    fmt(p.vistas),
+                    fmt(p.users),
+                    p.users ? segundos(p.tempo / p.users) : "—"
+                ])
+            );
+
+            const top10 = paginas.slice(0, 10);
+
+            graficoBarras(
+                "graficoPaginas",
+                top10.map(p => p.nome),
+                top10.map(p => p.vistas),
+                { horizontal:true, rotulo:"Visualizações" }
+            );
+
+            const totalEntradas = entradas.reduce((s, e) => s + e.vistas, 0);
+
+            tabela(
+                "tabelaEntrada", ["Página de entrada", "Sessões", "%"],
+                entradas.slice(0, 10).map(e => [esc(e.nome), fmt(e.vistas), barra(e.vistas, totalEntradas)])
+            );
+        });
+
+        /* ---------- Tecnologia ---------- */
+
+        seguro(() => {
+
+            const so = linhas(data.os).map(r => ({ nome:dimensao(r), valor:metrica(r) }));
+
+            graficoBarras(
+                "graficoSO",
+                so.map(s => s.nome === "(not set)" ? "Desconhecido" : s.nome),
+                so.map(s => s.valor),
+                { horizontal:true, rotulo:"Utilizadores", titulo:"Sistema operativo", cor:"#7DDBA3" }
+            );
+
+            const nav = linhas(data.browsers).map(r => ({ nome:dimensao(r), valor:metrica(r) }));
+            const totalNav = nav.reduce((s, n) => s + n.valor, 0);
+
+            tabela(
+                "tabelaNavegadores", ["Navegador", "Utilizadores", "%"],
+                nav.map(n => [esc(n.nome), fmt(n.valor), barra(n.valor, totalNav)])
+            );
+
+            const idiomas = linhas(data.languages).map(r => ({ nome:nomeIdioma(dimensao(r)), valor:metrica(r) }));
+            const totalId = idiomas.reduce((s, i) => s + i.valor, 0);
+
+            tabela(
+                "tabelaIdiomas", ["Idioma", "Utilizadores", "%"],
+                idiomas.map(i => [esc(i.nome), fmt(i.valor), barra(i.valor, totalId)])
+            );
+        });
+
+        /* ---------- Geografia ---------- */
+
+        seguro(() => {
+
+            const totalPaises = paises.reduce((s, p) => s + p.valor, 0);
+            const totalRegioes = regioes.reduce((s, p) => s + p.valor, 0);
+            const totalCidades = cidades.reduce((s, p) => s + p.valor, 0);
+
+            tabela(
+                "tabelaPaises", ["País", "Utilizadores", "%"],
+                paises.map(p => [esc(nomePais(p.nome)), fmt(p.valor), barra(p.valor, totalPaises)])
+            );
+
+            tabela(
+                "tabelaRegioes", ["Região", "Utilizadores", "%"],
+                regioes.map(r => [esc(r.nome), fmt(r.valor), barra(r.valor, totalRegioes)])
+            );
+
+            tabela(
+                "tabelaCidades", ["Cidade", "Utilizadores", "%"],
+                cidades.map(c => [esc(c.nome), fmt(c.valor), barra(c.valor, totalCidades)])
+            );
+        });
+
+        /* ---------- Eventos ---------- */
+
+        seguro(() => {
+
+            tabela(
+                "tabelaEventos", ["Evento", "Utilizadores", "Total"],
+                eventos.map(e => [esc(limparNomeEvento(e.chave)), fmt(e.users), fmt(e.valor)])
+            );
+        });
+
+    }
+
+    catch(e){
+
+        console.error(e);
+
+        $("avisos").innerHTML =
+            `<div class="erro">⚠️ Erro ao carregar Analytics V4: ${esc(e.message || e)}. Tenta novamente dentro de instantes.</div>`;
+
+    }
+
+    finally{
+        document.body.classList.remove("a-carregar");
+    }
+
+}
+
+/* ============================
+   PERÍODO E ATUALIZAR
+============================ */
+
+function marcarPeriodo(){
+    document.querySelectorAll("#periodo button[data-d]").forEach(b => {
+        b.setAttribute("aria-pressed", String(Number(b.dataset.d) === dias));
+    });
+}
+
+$("periodo").addEventListener("click", e => {
+
+    const b = e.target.closest("button");
+    if(!b) return;
+
+    if(b.dataset.d){
+        dias = Number(b.dataset.d);
+        try{ localStorage.setItem("analytics_dias", String(dias)); }catch(_){}
+        marcarPeriodo();
+    }
+
+    carregarDashboard();
+});
+
+marcarPeriodo();
+carregarDashboard();
+
+</script>
+
+</body>
+</html>
