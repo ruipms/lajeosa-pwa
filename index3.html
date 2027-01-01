@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lajeosa do Mondego</title>
+
+    <!-- Carregar estilo global -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google tag -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FTEGNRDBJW"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-FTEGNRDBJW');
+    </script>
+
+    <!-- Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="assets/brasao.png">
+
+    <!-- Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(180deg, #123f2e 0%, var(--verde-base, #0b2e21) 45%, #08241a 100%);
+            background-attachment: fixed;
+            color: white;
+            min-height: 100vh;
+        }
+
+        main {
+            max-width: 560px;
+            margin: 0 auto;
+            padding: 0 16px 8px;
+        }
+
+        /* ===== Cabeçalho compacto ===== */
+        header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-align: left;
+            padding: 22px 4px 18px;
+        }
+
+        header img {
+            width: 58px;
+            height: 58px;
+            object-fit: contain;
+            background: #f7f3e7;
+            border: 2px solid var(--dourado, #c9a227);
+            border-radius: 50%;
+            padding: 5px;
+            flex: none;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 22px;
+            font-weight: bold;
+            color: white;
+            line-height: 1.15;
+        }
+
+        #dataAtual {
+            margin: 4px 0 0;
+            color: #b9cdc2;
+            font-size: 13px;
+            text-transform: capitalize;
+        }
+
+        /* ===== Categorias (acordeões em cartão) ===== */
+        details.accordion {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 16px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        details.accordion summary {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 14px;
+            cursor: pointer;
+            text-align: left;
+            list-style: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        details.accordion summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .icone-categoria {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: rgba(201, 162, 39, 0.16);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: none;
+        }
+
+        .icone-categoria i {
+            font-size: 19px;
+            color: var(--dourado, #d9b84a);
+        }
+
+        .textos-categoria {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+
+        .titulo-menu {
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            line-height: 1.2;
+        }
+
+        .subtitulo-menu {
+            font-size: 13px;
+            font-weight: normal;
+            color: #a9bfb2;
+            line-height: 1.35;
+        }
+
+        details.accordion summary::after {
+            content: "›";
+            margin-left: auto;
+            font-size: 24px;
+            line-height: 1;
+            color: var(--dourado, #d9b84a);
+            transition: transform 0.25s ease;
+            flex: none;
+        }
+
+        details[open] summary::after {
+            transform: rotate(90deg);
+        }
+
+        /* ===== Grelha dos cartões ===== */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            padding: 2px 14px 16px;
+        }
+
+        /* Cartões quadrados */
+        .card-menu {
+            background-color: var(--cor-cartao-base, rgba(255, 255, 255, 0.08));
+            padding: 16px 12px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .card-menu:hover,
+        .card-menu-alt:hover,
+        .card-full:hover {
+            background-color: var(--cor-cartao-base-hover, rgba(255, 255, 255, 0.13));
+            transform: translateY(-2px);
+        }
+
+        .card-menu i,
+        .card-full i {
+            font-size: 32px;
+            color: var(--dourado, #d9b84a);
+        }
+
+        .card-menu p,
+        .card-menu-alt p,
+        .card-full p {
+            font-size: 16px;
+            margin: 9px 0 0;
+            overflow-wrap: break-word;
+            padding: 0 4px;
+            line-height: 1.3;
+        }
+
+        /* Cartões retangulares */
+        .card-menu-alt,
+        .card-full {
+            background-color: var(--cor-cartao-base, rgba(255, 255, 255, 0.08));
+            padding: 16px 12px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .card-menu-alt i {
+            font-size: 32px;
+            color: var(--dourado, #d9b84a);
+        }
+
+        .card-full {
+            margin: 0 14px 12px;
+        }
+
+        .card-full:last-child {
+            margin-bottom: 16px;
+        }
+
+        footer {
+            margin-top: 18px;
+            padding: 10px;
+            font-size: 13px;
+            color: #7d9688;
+            text-align: center;
+        }
+
+        @media (min-width: 900px) {
+            main {
+                max-width: 900px;
+            }
+
+            .grid {
+                grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main>
+
+<header>
+    <img src="assets/brasao.png" alt="Brasão da Lajeosa do Mondego">
+    <div>
+        <h1>Lajeosa do Mondego</h1>
+        <p id="dataAtual"></p>
+    </div>
+</header>
+
+<!-- ATUALIZAÇÕES E COMUNICAÇÕES -->
+<details class="accordion">
+    <summary>
+        <span class="icone-categoria"><i class="fas fa-bullhorn"></i></span>
+        <span class="textos-categoria">
+            <span class="titulo-menu">Atualizações e Comunicações</span>
+            <span class="subtitulo-menu">Histórico da aplicação e canal WhatsApp</span>
+        </span>
+    </summary>
+
+    <div class="grid">
+        <div class="card-menu-alt" onclick="openPage('changelog.html')">
+            <i class="fas fa-scroll"></i>
+            <p>Evolução da app</p>
+        </div>
+
+        <div class="card-menu-alt"
+             onclick="window.open('https://whatsapp.com/channel/0029Vb82Q4v8PgsKSqxQHb46','_blank');">
+            <i class="fab fa-whatsapp" style="color:#25D366;"></i>
+            <p>Canal da Lajeosa no WhatsApp</p>
+        </div>
+    </div>
+</details>
+
+<!-- ALDEIA E INSTITUIÇÕES -->
+<details class="accordion">
+    <summary>
+        <span class="icone-categoria"><i class="fas fa-landmark"></i></span>
+        <span class="textos-categoria">
+            <span class="titulo-menu">Aldeia e Comunidade</span>
+            <span class="subtitulo-menu">Junta, história, aldeia, eventos e redes sociais</span>
+        </span>
+    </summary>
+
+    <div class="grid">
+        <div class="card-menu" onclick="openPage('junta.html')"><i class="fas fa-landmark"></i><p>Junta de Freguesia</p></div>
+        <div class="card-menu" onclick="openPage('historia.html')"><i class="fas fa-book"></i><p>História e Tradições</p></div>
+        <div class="card-menu" onclick="openPage('pontos.html')"><i class="fas fa-map-marker-alt"></i><p>Pontos de Interesse</p></div>
+        <div class="card-menu" onclick="openPage('eventos.html')"><i class="fas fa-calendar-alt"></i><p>Eventos</p></div>
+        <div class="card-menu" onclick="openPage('redessociais.html')"><i class="fas fa-share-alt"></i><p>Lajeosa nas redes sociais</p></div>
+    </div>
+</details>
+
+<!-- COMÉRCIO E SERVIÇOS -->
+<details class="accordion">
+    <summary>
+        <span class="icone-categoria"><i class="fas fa-store"></i></span>
+        <span class="textos-categoria">
+            <span class="titulo-menu">Comércio e Serviços</span>
+            <span class="subtitulo-menu">Comerciantes, serviços públicos/privados e associações</span>
+        </span>
+    </summary>
+
+    <div class="grid">
+        <div class="card-menu" onclick="openPage('servicos.html')"><i class="fas fa-briefcase"></i><p>Serviços públicos</p></div>
+        <div class="card-menu" onclick="openPage('contactos.html')"><i class="fas fa-phone"></i><p>Comércio e serviços privados</p></div>
+        <div class="card-menu" onclick="openPage('associacoes.html')"><i class="fas fa-people-group"></i><p>Associações</p></div>
+    </div>
+</details>
+
+<!-- CLUBE -->
+<details class="accordion">
+    <summary>
+        <span class="icone-categoria"><i class="fas fa-futbol"></i></span>
+        <span class="textos-categoria">
+            <span class="titulo-menu">Clube CRC Lajeosa</span>
+            <span class="subtitulo-menu">Informação e equipas do clube</span>
+        </span>
+    </summary>
+
+    <div class="grid">
+        <div class="card-menu-alt" onclick="openPage('clube.html')"><i class="fas fa-futbol"></i><p>CRC Lajeosa do Mondego</p></div>
+    </div>
+</details>
+
+<!-- TRANSPORTES -->
+<details class="accordion">
+    <summary>
+        <span class="icone-categoria"><i class="fas fa-train"></i></span>
+        <span class="textos-categoria">
+            <span class="titulo-menu">Transportes</span>
+            <span class="subtitulo-menu">Comboios e camioneta</span>
+        </span>
+    </summary>
+
+    <div class="grid">
+        <div class="card-menu" onclick="openPage('horarios.html')"><i class="fas fa-bus"></i><p>Horários da Camioneta</p></div>
+        <div class="card-menu" onclick="openPage('comboios2.html')"><i class="fas fa-train"></i><p>Horários de Comboios</p></div>
+    </div>
+</details>
+
+<!-- METEOROLOGIA -->
+<details class="accordion">
+    <summary>
+        <span class="icone-categoria"><i class="fas fa-cloud-sun"></i></span>
+        <span class="textos-categoria">
+            <span class="titulo-menu">Meteorologia</span>
+            <span class="subtitulo-menu">O tempo e alertas meteorológicos</span>
+        </span>
+    </summary>
+
+    <div class="grid">
+        <div class="card-menu" onclick="openPage('meteorologia.html')"><i class="fas fa-cloud-sun"></i><p>Meteorologia</p></div>
+        <div class="card-menu" onclick="openPage('meteocritico.html')"><i class="fas fa-cloud-bolt"></i><p>Alertas Meteorológicos</p></div>
+    </div>
+</details>
+
+<!-- NOTÍCIAS E ALERTAS -->
+<details class="accordion">
+    <summary>
+        <span class="icone-categoria"><i class="fas fa-newspaper"></i></span>
+        <span class="textos-categoria">
+            <span class="titulo-menu">Notícias da Região e Alertas</span>
+            <span class="subtitulo-menu">Notícias, trânsito, incêndios e combustíveis</span>
+        </span>
+    </summary>
+
+    <div class="grid">
+        <div class="card-menu" onclick="openPage('noticias.html')"><i class="fas fa-newspaper"></i><p>Notícias</p></div>
+        <div class="card-menu" onclick="openPage('seguranca.html')"><i class="fas fa-triangle-exclamation"></i><p>Alertas e informações</p></div>
+    </div>
+</details>
+
+<!-- SAÚDE -->
+<details class="accordion">
+    <summary>
+        <span class="icone-categoria"><i class="fas fa-heart-pulse"></i></span>
+        <span class="textos-categoria">
+            <span class="titulo-menu">Saúde</span>
+            <span class="subtitulo-menu">Farmácias e ULS Guarda</span>
+        </span>
+    </summary>
+
+    <div class="grid">
+        <div class="card-menu" onclick="openPage('farmacias.html')"><i class="fas fa-prescription-bottle-medical"></i><p>Farmácias de Serviço</p></div>
+        <div class="card-menu" onclick="openPage('ulsguarda.html')"><i class="fas fa-hospital"></i><p>ULS da Guarda</p></div>
+    </div>
+</details>
+
+<!-- JOGOS -->
+<details class="accordion">
+    <summary>
+        <span class="icone-categoria"><i class="fas fa-gamepad"></i></span>
+        <span class="textos-categoria">
+            <span class="titulo-menu">Jogos e Entretenimento</span>
+            <span class="subtitulo-menu">Jogos para passar o tempo</span>
+        </span>
+    </summary>
+
+    <div class="grid">
+        <div class="card-menu-alt" onclick="openPage('jogos.html')"><i class="fas fa-gamepad"></i><p>Jogos</p></div>
+    </div>
+</details>
+
+<!-- APLICAÇÃO E INFORMAÇÕES -->
+<details class="accordion">
+    <summary>
+        <span class="icone-categoria"><i class="fas fa-mobile-alt"></i></span>
+        <span class="textos-categoria">
+            <span class="titulo-menu">Aplicação e Informações</span>
+            <span class="subtitulo-menu">Instalação, contacto e informação sobre o projeto</span>
+        </span>
+    </summary>
+
+    <div class="card-full" onclick="openPage('aplicacao.html')">
+        <i class="fas fa-mobile-alt"></i>
+        <p>Instalar como Aplicação</p>
+    </div>
+
+    <div class="card-full" onclick="openPage('falarcomigo.html')">
+        <i class="fas fa-envelope"></i>
+        <p>Sobre mim / Falar comigo</p>
+    </div>
+</details>
+
+<footer>
+    <span id="anoAtual"></span> Lajeosa do Mondego — ©RMS
+</footer>
+
+</main>
+
+<script>
+    function openPage(page) {
+        window.location.href = page;
+    }
+
+    const hoje = new Date();
+    document.getElementById('dataAtual').textContent =
+        hoje.toLocaleDateString('pt-PT', {
+            weekday: 'long',
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+        });
+    document.getElementById('anoAtual').textContent = hoje.getFullYear();
+
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('service-worker.js');
+    }
+</script>
+
+</body>
+</html>
